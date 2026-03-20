@@ -83,7 +83,9 @@ pub fn transaction_multiple_tables_test() {
   set.lookup(from: users, key: "alice")
   |> expect.to_equal(Ok(42))
   let assert Ok(alice_tags) = bag.lookup(from: tags, key: "alice")
-  let assert True = { list.length(alice_tags) == 2 }
+  let assert True = {
+    list.length(alice_tags) == 2
+  }
 
   let assert Ok(Nil) = set.delete(users)
   let assert Ok(Nil) = bag.delete(tags)
