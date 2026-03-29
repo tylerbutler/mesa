@@ -481,8 +481,7 @@ pub fn bag_with_table_cleans_up_on_error_test() {
   |> expect.to_equal(Error(mesa.NotFound))
 
   // Table should be deleted — creating with same name should succeed
-  let assert Ok(table) =
-    bag.create("bag_with_table_err", mesa.RamCopies)
+  let assert Ok(table) = bag.create("bag_with_table_err", mesa.RamCopies)
   let assert Ok(Nil) = bag.delete(table)
 
   teardown()

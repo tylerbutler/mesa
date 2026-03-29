@@ -223,8 +223,7 @@ pub fn set_insert_list_overwrites_test() {
   let assert Ok(table) = set.create("set_insert_list_ow", mesa.RamCopies)
 
   let assert Ok(Nil) = set.insert(table, "key", "old")
-  let assert Ok(Nil) =
-    set.insert_list(into: table, entries: [#("key", "new")])
+  let assert Ok(Nil) = set.insert_list(into: table, entries: [#("key", "new")])
   set.lookup(from: table, key: "key")
   |> expect.to_equal(Ok("new"))
 
@@ -598,8 +597,7 @@ pub fn set_with_table_cleans_up_on_error_test() {
   |> expect.to_equal(Error(mesa.NotFound))
 
   // Table should be deleted — creating with same name should succeed
-  let assert Ok(table) =
-    set.create("set_with_table_err", mesa.RamCopies)
+  let assert Ok(table) = set.create("set_with_table_err", mesa.RamCopies)
   let assert Ok(Nil) = set.delete(table)
 
   teardown()

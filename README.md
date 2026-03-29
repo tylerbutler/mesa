@@ -107,7 +107,37 @@ let assert Ok(Nil) = mesa.transaction(fn() {
 })
 ```
 
+## Schema Management
+
+For disc-based tables, manage the Mnesia schema explicitly:
+
+```gleam
+// Create schema before starting (required for DiscCopies / DiscOnlyCopies)
+let assert Ok(Nil) = mesa.create_schema()
+let assert Ok(Nil) = mesa.start()
+
+// After restart, wait for disc tables to load
+let assert Ok(Nil) = mesa.wait_for_tables(["users", "sessions"], 5000)
+
+// To destroy all disc data (Mnesia must be stopped first)
+let assert Ok(Nil) = mesa.stop()
+let assert Ok(Nil) = mesa.delete_schema()
+```
+
 ## API Overview
+
+### Lifecycle (`mesa`)
+
+| Function | Description |
+|----------|-------------|
+| `start()` | Start Mnesia |
+| `stop()` | Stop Mnesia |
+| `create_schema()` | Create disc schema for the local node |
+| `delete_schema()` | Delete disc schema (destroys all disc data) |
+| `transaction(fn)` | Run a function in an atomic transaction |
+| `wait_for_tables(tables, timeout)` | Wait for tables to load after restart |
+
+### Tables (`mesa/set` and `mesa/bag`)
 
 Both `set` and `bag` share the same API surface:
 
